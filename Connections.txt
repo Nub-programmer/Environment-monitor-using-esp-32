@@ -1,0 +1,60 @@
+ESP32 ROOM ENVIRONMENT MONITOR – CONNECTIONS
+(ESP32 DevKit V1 – 30 pin, using D‑numbers printed on board)
+
+COMMON
+
+All grounds (ESP32 GND, DHT11 GND, MQ7 GND, LDR resistor, buzzer –, LED –, OLED GND) are connected together.
+
+All VCC pins below use ESP32 3.3V.
+
+DHT11 (temperature + humidity)
+
+DHT11 VCC → 3.3V
+
+DHT11 GND → GND
+
+DHT11 DATA → D4 (GPIO 4)
+
+10kΩ resistor between D4 (DATA) and 3.3V (pull‑up)
+
+MQ7 gas sensor module (VCC, GND, DO, AO type)
+
+MQ7 VCC → 3.3V
+
+MQ7 GND → GND
+
+MQ7 AO → D32 (GPIO 32, analog input)
+
+MQ7 DO → not connected
+
+LDR (light sensor, with 10kΩ resistor)
+
+LDR pin 1 → 3.3V
+
+LDR pin 2 → D34 (GPIO 34, analog input)
+
+10kΩ resistor: one leg → LDR pin 2 / D34 node, other leg → GND
+
+Buzzer
+
+Buzzer + (long pin) → D12 (GPIO 12)
+
+Buzzer – → GND
+
+Indicator LED
+
+LED anode (+ long leg) → D13 (GPIO 13) through 220Ω series resistor
+
+LED cathode (short leg / flat side) → GND
+
+OLED 128x64 I2C (SSD1306, VCC–GND–SCL–SDA)
+
+OLED VCC → 3.3V
+
+OLED GND → GND
+
+OLED SCL → D22 (GPIO 22, I2C SCL)
+
+OLED SDA → D21 (GPIO 21, I2C SDA)
+
+
